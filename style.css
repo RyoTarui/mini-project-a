@@ -1,6 +1,12 @@
-@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Space+Mono:wght@400;700&display=swap");
+
+:root {
+  /* One number controls the height of all three cards */
+  --card-min-height: 640px;
+}
 
 * {
+  box-sizing: border-box;
   font-family: "Manrope", sans-serif;
   font-size: 36px;
   line-height: 1.5;
@@ -13,19 +19,8 @@ body {
   min-height: 100vh;
   background: linear-gradient(to bottom, #add8e6, #1e3a8a);
 }
-/* 
 
-
-
-
-
-Navigation
-
-
-
-
-
-*/
+/* NAVIGATION */
 nav {
   display: flex;
   align-items: center;
@@ -49,8 +44,6 @@ nav ul a {
   color: #919191;
   font-size: 20px;
   text-decoration: none;
-
-  box-sizing: border-box;
   width: 120px;
   text-align: center;
 }
@@ -61,17 +54,8 @@ nav ul a:hover {
   text-underline-offset: 4px;
   text-decoration-thickness: 1.4px;
 }
-/* 
 
-
-
-
-Logo
-
-
-
-
-*/
+/* LOGO */
 .logo {
   display: flex;
   align-items: center;
@@ -82,7 +66,7 @@ Logo
 }
 .logo__text {
   font-size: 22px;
-  font-weight: 150;
+  font-weight: 200;
   color: #919191;
 }
 .logo__img {
@@ -93,110 +77,14 @@ Logo
   color: rgb(189, 64, 84);
 }
 
-/* 
-
-
-
-
-HEADER
-
-
-
-
-*/
+/* HEADER */
 header {
   width: 100%;
   margin: 0 auto;
 }
-.row {
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 8px;
-}
-.row__course {
-  border-left: 1px dashed #cbd5e1;
-  display: flex;
-  justify-content: start;
-  width: 100%;
-  gap: 20px;
-  align-items: center;
-  padding: 8px 0;
-}
-.row__course--icon {
-  font-size: 80px;
-}
-.row__course--text {
-  padding: 20px;
-}
-.row__course--selection {
-  font-family: "Manrope", sans-serif;
-  font-weight: bold;
-  color: #727892;
-  letter-spacing: 0.1px;
-}
-.row__course--title {
-  font-weight: 600;
-  font-size: 44px;
-  margin-left: 32px;
-  letter-spacing: 2px;
-}
 
-.hero {
-  border: 1.5px solid #cbd5e1;
-  border-right: 20px solid #badcee;
-  border-radius: 0 16px 16px 0;
-  padding: 40px;
-  box-shadow: 4px 4px 10px rgb(0, 0, 0, 0.1);
-  width: 100%;
-  max-width: 1200px;
-  margin: 0 auto;
-  margin-bottom: 30px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: #fefefe;
-}
-
-.hero__img--wrapper {
-  max-width: 540px;
-}
-
-.hero__description {
-  margin-left: 60px;
-}
-
-.subheader {
-  font-size: 20px;
-  margin: 16px 0 24px 0;
-  font-weight: 400;
-  color: #64748b;
-}
-button {
-  background-color: #c231c2;
-  width: 95%;
-  color: white;
-  border: none;
-  padding: 8px 16px;
-  font-size: 24px;
-  cursor: pointer;
-  border-radius: 10px;
-  font-family: "Space Mono", monospace;
-}
-/* 
-
-
-
-
-MAIN CARDS
-
-
-
-
-*/
+/* CARDS (original + about + features share the same layout) */
+.row,
 .about__row,
 .features__row {
   width: 100%;
@@ -207,6 +95,7 @@ MAIN CARDS
   justify-content: center;
   padding: 8px;
 }
+.row__course,
 .about__course,
 .features__course {
   border-left: 1px dashed #cbd5e1;
@@ -217,20 +106,24 @@ MAIN CARDS
   align-items: center;
   padding: 8px 0;
 }
+.row__course--icon,
 .about__course--icon,
 .features__course--icon {
   font-size: 80px;
 }
+.row__course--text,
 .about__course--text,
 .features__course--text {
   padding: 20px;
 }
+.row__course--selection,
 .about__course--selection,
 .features__course--selection {
   font-weight: bold;
   color: #727892;
   letter-spacing: 0.1px;
 }
+.row__course--title,
 .about__course--title,
 .features__course--title {
   font-weight: 600;
@@ -238,28 +131,37 @@ MAIN CARDS
   margin-left: 32px;
   letter-spacing: 2px;
 }
+
+.hero,
 .about__card,
 .features__card {
   border: 1.5px solid #cbd5e1;
   border-right: 20px solid #badcee;
   border-radius: 0 16px 16px 0;
   padding: 40px;
-  box-shadow: 4px 4px 10px rgb(0, 0, 0, 0.1);
+  box-shadow: 4px 4px 10px rgba(0, 0, 0, 0.1);
   width: 100%;
   max-width: 1200px;
+  min-height: var(--card-min-height);
   margin: 0 auto 30px;
   display: flex;
   align-items: center;
   justify-content: center;
 }
+.hero__img--wrapper,
 .about__img--wrapper,
 .features__img--wrapper {
+  flex: 0 0 40%;
   max-width: 540px;
 }
+.hero__description,
 .about__description,
 .features__description {
+  flex: 1;
+  min-width: 0;
   margin-left: 60px;
 }
+.subheader,
 .about__subheader,
 .features__subheader {
   font-size: 20px;
@@ -275,9 +177,25 @@ MAIN CARDS
 }
 
 /* Card colors */
+.hero {
+  background-color: #fefefe;
+}
 .about__card {
   background-color: #ffeb8a; /* yellow */
 }
 .features__card {
   background-color: #d4eaff; /* light blue */
+}
+
+/* BUTTONS */
+button {
+  background-color: #c231c2;
+  width: 95%;
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  font-size: 24px;
+  cursor: pointer;
+  border-radius: 10px;
+  font-family: "Space Mono", monospace;
 }
